@@ -2,8 +2,9 @@
 
 ## Portfolio documentation
 
-- Grading is complete. `README.md` owns the public project overview, selected results, and local quick start.
-- `COURSEWORK.md` preserves the previous course README, grading maps, and detailed course setup/deployment recipes. Original assignment documents remain in their existing paths.
+- Grading is complete. `README.md` describes the product: its purpose, audience, capabilities, examples, and demo. Keep architecture diagrams, stack lists, benchmarks, implementation details, setup commands, and course requirements in supporting documentation.
+- `AGENTS.md` owns development setup, environment configuration, run commands, and verification procedures. Keep executable setup and test instructions out of the portfolio README.
+- `COURSEWORK.md` preserves the previous course README, grading maps, and historical setup/deployment recipes. Original assignment documents remain in their existing paths.
 - Keep the archived README content and recorded evidence intact. Link to it when moving grading-oriented material out of the portfolio README.
 - The portfolio documentation rules here supersede older instructions below that require grading maps or full deployment recipes in `README.md`.
 
@@ -118,3 +119,52 @@ For every qualifying event entry:
 - `chat.py` in the repository root is a local-testing-only client for the deployed `POST /chat/inspect` endpoint. It reads the URL from the gitignored `.cloud-run-url` file and must never contain a URL or key. It is not part of the graded service or the README.
 - Keep `CLAUDE.md` as the single-line import `@AGENTS.md`.
 - Keep project behavior and documentation aligned with `docs/assignment/Assignment_1_Description.md`.
+
+## Development setup
+
+### Run locally
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```powershell
+git clone https://github.com/waderylan/sportswatch.git
+cd sportswatch
+uv sync --all-extras
+Copy-Item .env.example .env
+```
+
+Set `GEMINI_API_KEY` in the ignored `.env`, then start the API:
+
+```powershell
+uv run python main.py
+```
+
+The configured Gemini key takes precedence over the optional OpenAI-compatible backend. `TAVILY_API_KEY` is optional for rate-limited keyless search. Provider settings are in [.env.example](.env.example).
+
+```powershell
+$body = @{ query = "Find the latest Yankees game and summarize its box score."; session_id = "demo-1" } | ConvertTo-Json
+Invoke-RestMethod http://127.0.0.1:8080/chat -Method Post -ContentType application/json -Body $body
+```
+
+Reuse `session_id` for follow-ups. `/chat/inspect` adds bounded tool activity; `/health` reports service health. Memory lasts for the running instance and is lost when that instance stops. Session IDs are not authentication.
+
+### Verification
+
+```powershell
+uv run pytest -m "not live_smoke"
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
+```
+
+The default suite uses recorded fixtures and scripted model decisions rather than paid model calls. The [adversarial test report](docs/research/ADVERSARIAL_TESTING_REPORT.md) documents transport closure, invalid responses, tool errors, and provider failures. Opt-in provider and model checks are in [tests/live](tests/live/).
+
+### Technical documentation
+
+- [Contract matching](docs/research/CONTRACT_MATCHING.md)
+- [Sports-state design](docs/research/GAME_STATE_MCP.md)
+- [Web research boundaries](docs/research/WEB_RESEARCH_MCP.md)
+- [Deployment, recorded costs, and original course README](COURSEWORK.md)
+- [Assignment requirements](docs/assignment/Assignment_1_Description.md)
+
+Data integrations use [Kalshi](https://docs.kalshi.com/), [Polymarket](https://docs.polymarket.com/market-data/overview), [MLB StatsAPI](https://docs.statsapi.mlb.com/), ESPN public JSON, and [Tavily](https://docs.tavily.com/).
