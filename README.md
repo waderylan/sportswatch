@@ -1,27 +1,40 @@
 # SportsWatch
 
-Sports scores, game news, and prediction markets in one sourced game brief.
+SportsWatch combines sports results, prediction-market information, and game news in a sourced research brief. It supports MLB, NFL, and NCAA Division I football, with follow-up questions that retain the context of the same game.
 
-SportsWatch helps fans follow MLB, NFL, and NCAA Division I football. Ask about a game, check player statistics, compare Kalshi and Polymarket contracts, or catch up on related news. Follow-up questions keep the same game in context.
+Following a matchup often involves checking a score feed, reading roster news, and reviewing market contracts separately. Those sources can refer to different dates or game instances even when they name the same teams. SportsWatch checks the matchup before bringing the information together and retains the time associated with each observation.
 
-## What you can ask
+## Game research
 
-- **Catch me up on a game.** Get the score, box score, player statistics, and recent plays.
-- **Compare the markets.** See prices and rules for contracts tied to that game.
-- **Explain the news.** Find reporting about roster moves and other developments around the matchup.
-- **Put it together.** Request a game brief with sources for the scores, contracts, and news.
+The assistant handles focused questions about scores, box scores, player statistics, and recent plays. A broader request can combine those details with reporting about the matchup, including roster moves and other developments relevant to the game.
 
-## Example
+A game brief keeps the sporting result, market information, and reporting distinguishable. Sources support the individual claims, and missing information remains visible in the answer. A follow-up can narrow the discussion to a player, a reported development, or a specific contract without requiring the full matchup to be repeated.
+
+## Market comparisons
+
+SportsWatch finds Kalshi and Polymarket contracts associated with a game and presents their prices alongside the conditions that govern settlement. Coverage focuses on full-game winner contracts.
+
+Contract comparisons consider the named outcome, game scope, rescheduling window, and cancellation treatment. Two contracts can show similar prices while handling a postponed or canceled game differently. The assistant identifies those differences and leaves a comparison unresolved when the supplied rules are incomplete or unclear.
+
+A completed game and a settled contract are separate events. SportsWatch preserves that distinction when explaining a result or comparing markets.
+
+## Example research flow
+
+A reader following a Yankees game could begin with:
 
 > Summarize the latest Yankees game. Include the box score, Kalshi and Polymarket contracts, and relevant roster news.
 
-Then follow up:
+The resulting brief can support narrower follow-ups:
 
-> Do those two contracts have the same cancellation rules?
+> What did the roster reporting say about the lineup?
 
-SportsWatch checks that the sources refer to the same game and distinguishes a sporting result from a market's settlement. Similar prices do not necessarily describe equivalent contracts. Answers retain source times and identify missing or conflicting information.
+> Do the two market contracts use the same cancellation rules?
 
-Market coverage focuses on full-game winner contracts. SportsWatch provides read-only research and does not place trades.
+The conversation moves from a general game summary to the evidence behind a specific detail. Each answer remains tied to the identified game and the available sources.
+
+## Product scope
+
+SportsWatch provides read-only research. It does not place trades, access betting accounts, produce betting picks, or generate its own win probabilities. Its role is to organize the available game and market evidence and explain where sources agree, differ, or leave a question unanswered.
 
 ---
 
